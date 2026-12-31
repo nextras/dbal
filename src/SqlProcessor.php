@@ -676,6 +676,7 @@ class SqlProcessor
 		$isFqnBased = ($values[0][0][0] ?? null) instanceof Fqn;
 		if ($isFqnBased) {
 			$keys = [];
+			// @phpstan-ignore offsetAccess.notFound (false positive)
 			foreach ($values[0] as $triple) {
 				$keys[] = $this->processModifier('column', $triple[0]);
 			}
