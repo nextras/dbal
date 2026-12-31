@@ -76,12 +76,12 @@ class PdoMysqlDriver extends PdoDriver
 		$options = (array) ($params['options'] ?? []);
 
 		$pdoMysqlClass = PHP_VERSION_ID >= 80500 && class_exists(Mysql::class) ? Mysql::class : \PDO::class;
-		if (isset($params['sslKey'])) $options[$pdoMysqlClass::ATTR_SSL_KEY] = $params['sslKey'];
-		if (isset($params['sslCert'])) $options[$pdoMysqlClass::ATTR_SSL_CERT] = $params['sslCert'];
-		if (isset($params['sslCa'])) $options[$pdoMysqlClass::ATTR_SSL_CA] = $params['sslCa'];
-		if (isset($params['sslCapath'])) $options[$pdoMysqlClass::ATTR_SSL_CAPATH] = $params['sslCapath'];
-		if (isset($params['sslCipher'])) $options[$pdoMysqlClass::ATTR_SSL_CIPHER] = $params['sslCipher'];
-		if (isset($params['sslVerify'])) $options[$pdoMysqlClass::ATTR_SSL_VERIFY_SERVER_CERT] = $params['sslVerify'];
+		if (isset($params['sslKey'])) $options[$pdoMysqlClass::ATTR_SSL_KEY] = $params['sslKey']; // @phpstan-ignore classConstant.notFound
+		if (isset($params['sslCert'])) $options[$pdoMysqlClass::ATTR_SSL_CERT] = $params['sslCert']; // @phpstan-ignore classConstant.notFound
+		if (isset($params['sslCa'])) $options[$pdoMysqlClass::ATTR_SSL_CA] = $params['sslCa']; // @phpstan-ignore classConstant.notFound
+		if (isset($params['sslCapath'])) $options[$pdoMysqlClass::ATTR_SSL_CAPATH] = $params['sslCapath']; // @phpstan-ignore classConstant.notFound
+		if (isset($params['sslCipher'])) $options[$pdoMysqlClass::ATTR_SSL_CIPHER] = $params['sslCipher']; // @phpstan-ignore classConstant.notFound
+		if (isset($params['sslVerify'])) $options[$pdoMysqlClass::ATTR_SSL_VERIFY_SERVER_CERT] = $params['sslVerify']; // @phpstan-ignore classConstant.notFound
 
 		if ($host !== null) {
 			$target = "host=$host;";

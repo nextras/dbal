@@ -79,11 +79,11 @@ class MysqliDriver implements IDriver
 	{
 		$this->logger = $logger;
 
-		$host = $params['host'] ?? ini_get('mysqli.default_host');
+		$host = $params['host'] ?? (ini_get('mysqli.default_host') !== false ? ini_get('mysqli.default_host') : "127.0.0.1");
 		$port = (int) ($params['port'] ?? ini_get('mysqli.default_port'));
 		$port = $port === 0 ? 3306 : $port;
 		$dbname = $params['database'] ?? '';
-		$socket = $params['unix_socket'] ?? ini_get('mysqli.default_socket');
+		$socket = $params['unix_socket'] ?? (ini_get('mysqli.default_socket') !== false ? ini_get('mysqli.default_socket') : null);
 		$flags = $params['flags'] ?? 0;
 
 		mysqli_report(MYSQLI_REPORT_OFF); // Errors are checked explicitly.
