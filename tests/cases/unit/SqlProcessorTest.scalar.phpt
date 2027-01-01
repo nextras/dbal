@@ -625,6 +625,19 @@ class SqlProcessorScalarTest extends TestCase
 			['any', new stdClass(), 'Modifier %any expects value to be pretty much anything, stdClass given.'],
 		];
 	}
+
+
+	public function testNegativeNumberAfterMinus()
+	{
+		// "--" would start a line comment
+		Assert::same('a- -1 WHERE b', $this->parser->process(['a-%i WHERE b', -1]));
+		Assert::same('a- -1 WHERE b', $this->parser->process(['a-%i WHERE b', '-1']));
+		Assert::same('a- -1 WHERE b', $this->parser->process(['a-%?i WHERE b', -1]));
+		Assert::same('a- -1.5 WHERE b', $this->parser->process(['a-%f WHERE b', -1.5]));
+		Assert::same('a- -1 WHERE b', $this->parser->process(['a-%any WHERE b', -1]));
+		Assert::same('a- -1 WHERE b', $this->parser->process(['a-%ex WHERE b', ['%i', -1]]));
+		Assert::same('a-1 WHERE b', $this->parser->process(['a-%i WHERE b', 1]));
+	}
 }
 
 

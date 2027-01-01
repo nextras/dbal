@@ -123,13 +123,18 @@ class SqlProcessor
 
 			$i = $j;
 			$fragments[] = preg_replace_callback(
-				'#%((?:\.\.\.)?+\??+\w++(?:\[]){0,2}+)|(%%)|(\[\[)|(]])|\[(.+?)]#S', // %modifier | %% | [[ | ]] | [identifier]
+				'#-?%((?:\.\.\.)?+\??+\w++(?:\[]){0,2}+)|(%%)|(\[\[)|(]])|\[(.+?)]#S', // %modifier (with preceding minus) | %% | [[ | ]] | [identifier]
 				function ($matches) use ($args, &$j, $last): string {
 					if ($matches[1] !== '') {
 						if ($j === $last) {
-							throw new InvalidArgumentException("Missing query parameter for modifier $matches[0].");
+							throw new InvalidArgumentException("Missing query parameter for modifier %$matches[1].");
 						}
-						return $this->processModifier($matches[1], $args[++$j]);
+						$sql = $this->processModifier($matches[1], $args[++$j]);
+						if ($matches[0][0] !== '-') {
+							return $sql;
+						}
+						// the space prevents creating a "--" line comment
+						return (str_starts_with($sql, '-') ? '- ' : '-') . $sql;
 
 					} elseif ($matches[2] !== '') {
 						return '%';
